@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic Tac Toe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ── Profile Setup Screen ── -->
+  <div class="screen" id="screen-profile">
+    <h1>Tic Tac Toe</h1>
+    <p class="subtitle">Create your profile</p>
+
+    <div class="avatar-picker">
+      <div class="avatar-display" id="avatar-display">😎</div>
+      <div class="avatar-grid" id="avatar-grid">
+        <span class="av-opt av-opt-img" data-av="img:avatar-character.png"><img src="avatar-character.png" alt="Character" /></span>
+        <span class="av-opt" data-av="😎">😎</span>
+        <span class="av-opt" data-av="🧑">🧑</span>
+        <span class="av-opt" data-av="👾">👾</span>
+        <span class="av-opt" data-av="🦊">🦊</span>
+        <span class="av-opt" data-av="🐼">🐼</span>
+        <span class="av-opt" data-av="🐸">🐸</span>
+        <span class="av-opt" data-av="🦁">🦁</span>
+        <span class="av-opt" data-av="🤠">🤠</span>
+        <span class="av-opt" data-av="🧙">🧙</span>
+        <span class="av-opt" data-av="🥷">🥷</span>
+        <span class="av-opt" data-av="🤖">🤖</span>
+        <span class="av-opt" data-av="👻">👻</span>
+      </div>
+    </div>
+
+    <input type="text" id="username-input" placeholder="Enter your name" maxlength="16" />
+    <p class="profile-error hidden" id="profile-error">Please enter your name</p>
+
+    <button class="start-btn" id="profile-save-btn">Save & Continue</button>
+  </div>
+
+  <!-- ── Menu Screen ── -->
+  <div class="screen hidden" id="screen-mode">
+
+    <!-- Profile card -->
+    <div class="profile-card" id="profile-card">
+      <div class="profile-avatar" id="profile-avatar-display">😎</div>
+      <div class="profile-info">
+        <div class="profile-name" id="profile-name-display">Player</div>
+        <div class="profile-meta">
+          <span class="profile-rank" id="profile-rank-display">Beginner</span>
+          <span class="profile-streak" id="profile-streak-display"></span>
+        </div>
+      </div>
+      <button class="edit-profile-btn" id="edit-profile-btn">✏️</button>
+    </div>
+
+    <!-- Stat cards -->
+    <div class="stat-cards">
+      <div class="stat-card wins">
+        <div class="stat-num" id="stat-wins">0</div>
+        <div class="stat-lbl">Wins</div>
+      </div>
+      <div class="stat-card losses">
+        <div class="stat-num" id="stat-losses">0</div>
+        <div class="stat-lbl">Losses</div>
+      </div>
+      <div class="stat-card draws">
+        <div class="stat-num" id="stat-draws">0</div>
+        <div class="stat-lbl">Draws</div>
+      </div>
+      <div class="stat-card streak">
+        <div class="stat-num" id="stat-streak">0</div>
+        <div class="stat-lbl">Streak 🔥</div>
+      </div>
+    </div>
+
+    <!-- Rank progress -->
+    <div class="rank-progress-section">
+      <div class="rank-progress-labels">
+        <span id="rank-current-label">Beginner</span>
+        <span id="rank-next-label">→ Apprentice</span>
+      </div>
+      <div class="rank-bar-track">
+        <div class="rank-bar-fill" id="rank-bar-fill"></div>
+      </div>
+      <div class="rank-progress-text" id="rank-progress-text">0 / 3 wins</div>
+    </div>
+
+    <p class="subtitle" style="margin-top:8px">Choose your battle</p>
+
+    <div class="mode-cards">
+      <div class="mode-card" id="mode-pvp">
+        <div class="mode-icon">👥</div>
+        <div class="mode-title">Player vs Player</div>
+        <div class="mode-desc">Play with a friend locally</div>
+      </div>
+      <div class="mode-card" id="mode-ai">
+        <div class="mode-icon">🤖</div>
+        <div class="mode-title">Player vs ROBO</div>
+        <div class="mode-desc">Challenge the AI</div>
+      </div>
+      <div class="mode-card" id="mode-online">
+        <div class="mode-icon">🌐</div>
+        <div class="mode-title">Online</div>
+        <div class="mode-desc">Play with anyone, anywhere</div>
+      </div>
+    </div>
+
+    <!-- P2 name — shown only in PvP mode -->
+    <div class="p2-name-section hidden" id="p2-name-section">
+      <input type="text" id="p2-name-input" placeholder="Player 2 name (optional)" maxlength="16" />
+    </div>
+
+    <div class="difficulty-select hidden" id="difficulty-select">
+      <p>Choose difficulty:</p>
+      <div class="diff-btns">
+        <button class="diff-btn" data-diff="easy">Easy</button>
+        <button class="diff-btn" data-diff="medium">Medium</button>
+        <button class="diff-btn active" data-diff="hard">Hard</button>
+      </div>
+    </div>
+
+    <div class="extra-modes">
+      <label><input type="checkbox" id="timed-mode" /> Timed Mode (5s per turn)</label>
+      <label>
+        Match Format:
+        <select id="match-format">
+          <option value="1">Single Game</option>
+          <option value="3">Best of 3</option>
+          <option value="5">Best of 5</option>
+        </select>
+      </label>
+      <label>
+        Theme:
+        <select id="theme-select">
+          <option value="dark">Dark</option>
+          <option value="neon">Neon</option>
+          <option value="retro">Retro</option>
+          <option value="light">Light</option>
+        </select>
+      </label>
+    </div>
+
+    <!-- Online lobby — shown when Online mode selected -->
+    <div class="online-lobby hidden" id="online-lobby">
+      <div class="lobby-options" id="lobby-options">
+        <button class="lobby-btn" id="create-room-btn">🎮 Create Room</button>
+        <button class="lobby-btn lobby-btn-secondary" id="join-room-btn">🔗 Join Room</button>
+      </div>
+      <div class="lobby-create hidden" id="lobby-create">
+        <p class="lobby-label">Share this code with your friend:</p>
+        <div class="room-code" id="room-code-display" title="Click to copy"></div>
+        <p class="lobby-waiting">⏳ Waiting for opponent to join...</p>
+      </div>
+      <div class="lobby-join hidden" id="lobby-join">
+        <input type="text" id="room-code-input" placeholder="ENTER CODE" maxlength="6" />
+        <p class="join-error hidden" id="join-error"></p>
+        <button class="start-btn" id="join-submit-btn">Join Game</button>
+      </div>
+    </div>
+
+    <button class="start-btn hidden" id="start-btn">Start Game</button>
+  </div>
+
+  <!-- ── Game Screen ── -->
+  <div class="screen hidden" id="screen-game">
+    <div class="top-bar">
+      <button class="back-btn" id="back-btn">← Menu</button>
+      <h1>Tic Tac Toe</h1>
+      <div class="match-info" id="match-info"></div>
+    </div>
+
+    <div class="ai-panel hidden" id="ai-panel">
+      <div class="ai-avatar">🤖</div>
+      <div class="ai-name">ROBO</div>
+      <div class="ai-message" id="ai-message">I'll go easy on you... maybe.</div>
+    </div>
+
+    <div class="scoreboard">
+      <div class="score">
+        <span class="score-label x" id="label-x">Player X</span>
+        <span class="score-value" id="score-x">0</span>
+      </div>
+      <div class="score">
+        <span class="score-label draw">Draws</span>
+        <span class="score-value" id="score-draw">0</span>
+      </div>
+      <div class="score">
+        <span class="score-label o" id="label-o">Player O</span>
+        <span class="score-value" id="score-o">0</span>
+      </div>
+    </div>
+
+    <div class="status" id="status">Player X's turn</div>
+    <div class="timer-bar hidden" id="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+
+    <div class="board" id="board">
+      <div class="cell" data-index="0"></div>
+      <div class="cell" data-index="1"></div>
+      <div class="cell" data-index="2"></div>
+      <div class="cell" data-index="3"></div>
+      <div class="cell" data-index="4"></div>
+      <div class="cell" data-index="5"></div>
+      <div class="cell" data-index="6"></div>
+      <div class="cell" data-index="7"></div>
+      <div class="cell" data-index="8"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="restart-btn" id="restart-btn">Restart</button>
+    </div>
+
+    <div class="stats-panel" id="stats-panel">
+      <span id="stats-text"></span>
+      <span class="rank-badge" id="rank-badge"></span>
+    </div>
+
+    <!-- Reaction overlay — click to dismiss -->
+    <div class="reaction-overlay hidden" id="reaction-overlay">
+      <div class="reaction-emoji" id="reaction-emoji"></div>
+      <div class="reaction-msg" id="reaction-msg"></div>
+      <p class="tap-hint">tap to dismiss</p>
+    </div>
+
+    <!-- Match-over modal (replaces native alert) -->
+    <div class="match-over-modal hidden" id="match-over-modal">
+      <div class="match-over-content">
+        <div class="match-over-emoji" id="match-over-emoji"></div>
+        <div class="match-over-title" id="match-over-title"></div>
+        <div class="match-over-subtitle" id="match-over-subtitle"></div>
+        <button class="start-btn" id="match-over-btn">Back to Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
